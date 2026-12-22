@@ -38,6 +38,18 @@ services:
     volumes:
       - s3_data:/data
 
+  # Events between the backend and the indexing service, and notifications (backend #13).
+  # Management console: http://localhost:15672 (guest / guest)
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    # The data folder is named after the host: without a fixed name, a new container starts empty.
+    hostname: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
   neo4j:
     image: neo4j:community
     ports:
@@ -52,4 +64,5 @@ volumes:
   postgres_data:
   mongodb_data:
   neo4j_data:
+  rabbitmq_data:
   s3_data:
