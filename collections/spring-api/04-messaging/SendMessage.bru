@@ -5,15 +5,19 @@ meta {
 }
 
 post {
-  url: {{baseUrl}}/api/messages
+  url: {{baseUrl}}/api/messaging/conversations/0-0/messages
   body: json
   auth: none
 }
 
 script:pre-request {
+  let baseUrl = bru.getEnvVar("baseUrl") || "http://localhost:8080";
+  let ids = [Number(bru.getVar("userA_id")), Number(bru.getVar("userB_id"))];
+  bru.setVar("conversation_id", Math.min(...ids) + "-" + Math.max(...ids));
+  req.setUrl(baseUrl + "/api/messaging/conversations/" + bru.getVar("conversation_id") + "/messages");
   req.setHeader("Authorization", "Bearer " + bru.getVar("token_A"));
   req.setBody({
-    "recipientId": bru.getVar("userB_id"),
+    "clientMessageId": require("uuid").v4(),
     "text": "Hey Bob! Let's collab on that track!"
   });
 }

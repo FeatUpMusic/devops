@@ -39,6 +39,7 @@ services:
       - s3_data:/data
 
   # Events between the backend and the indexing service, and notifications (backend #13).
+  # The chat (backend #15) uses it as its STOMP broker, on port 61613.
   # Management console: http://localhost:15672 (guest / guest)
   rabbitmq:
     image: rabbitmq:3.13-management-alpine
@@ -47,7 +48,9 @@ services:
     ports:
       - "5672:5672"
       - "15672:15672"
+      - "61613:61613"
     volumes:
+      - ./rabbitmq/enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
       - rabbitmq_data:/var/lib/rabbitmq
 
   neo4j:
